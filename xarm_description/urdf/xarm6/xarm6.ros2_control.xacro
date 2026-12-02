@@ -1,5 +1,7 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:include filename="../common/six_joint.ros2_control.xacro"/>
+
   <xacro:macro name="xarm6_ros2_control" params="prefix
     velocity_control:='false'
     ros2_control_plugin:='uf_robot_hardware/UFRobotSystemHardware'
@@ -36,84 +38,14 @@
         <!-- real xarm -->
         <!-- <plugin>uf_robot_hardware/UFRobotSystemHardware</plugin> -->
       </hardware>
-      <joint name="${prefix}joint1">
-        <command_interface name="position">
-          <param name="min">${joint1_lower_limit}</param>
-          <param name="max">${joint1_upper_limit}</param>
-        </command_interface>
-        <command_interface name="velocity">
-          <param name="min">-3.14</param>
-          <param name="max">3.14</param>
-        </command_interface>
-        <state_interface name="position"/>
-        <state_interface name="velocity"/>
-        <!-- <state_interface name="effort"/> -->
-      </joint>
-      <joint name="${prefix}joint2">
-        <command_interface name="position">
-          <param name="min">${joint2_lower_limit}</param>
-          <param name="max">${joint2_upper_limit}</param>
-        </command_interface>
-        <command_interface name="velocity">
-          <param name="min">-3.14</param>
-          <param name="max">3.14</param>
-        </command_interface>
-        <state_interface name="position"/>
-        <state_interface name="velocity"/>
-        <!-- <state_interface name="effort"/> -->
-      </joint>
-      <joint name="${prefix}joint3">
-        <command_interface name="position">
-          <param name="min">${joint3_lower_limit}</param>
-          <param name="max">${joint3_upper_limit}</param>
-        </command_interface>
-        <command_interface name="velocity">
-          <param name="min">-3.14</param>
-          <param name="max">3.14</param>
-        </command_interface>
-        <state_interface name="position"/>
-        <state_interface name="velocity"/>
-        <!-- <state_interface name="effort"/> -->
-      </joint>
-      <joint name="${prefix}joint4">
-        <command_interface name="position">
-          <param name="min">${joint4_lower_limit}</param>
-          <param name="max">${joint4_upper_limit}</param>
-        </command_interface>
-        <command_interface name="velocity">
-          <param name="min">-3.14</param>
-          <param name="max">3.14</param>
-        </command_interface>
-        <state_interface name="position"/>
-        <state_interface name="velocity"/>
-        <!-- <state_interface name="effort"/> -->
-      </joint>
-      <joint name="${prefix}joint5">
-        <command_interface name="position">
-          <param name="min">${joint5_lower_limit}</param>
-          <param name="max">${joint5_upper_limit}</param>
-        </command_interface>
-        <command_interface name="velocity">
-          <param name="min">-3.14</param>
-          <param name="max">3.14</param>
-        </command_interface>
-        <state_interface name="position"/>
-        <state_interface name="velocity"/>
-        <!-- <state_interface name="effort"/> -->
-      </joint>
-      <joint name="${prefix}joint6">
-        <command_interface name="position">
-          <param name="min">${joint6_lower_limit}</param>
-          <param name="max">${joint6_upper_limit}</param>
-        </command_interface>
-        <command_interface name="velocity">
-          <param name="min">-3.14</param>
-          <param name="max">3.14</param>
-        </command_interface>
-        <state_interface name="position"/>
-        <state_interface name="velocity"/>
-        <!-- <state_interface name="effort"/> -->
-      </joint>
+      <xacro:ufactory_six_joint_interfaces prefix="${prefix}" limits="${[
+          [joint1_lower_limit, joint1_upper_limit],
+          [joint2_lower_limit, joint2_upper_limit],
+          [joint3_lower_limit, joint3_upper_limit],
+          [joint4_lower_limit, joint4_upper_limit],
+          [joint5_lower_limit, joint5_upper_limit],
+          [joint6_lower_limit, joint6_upper_limit]
+        ]}"/>
     </ros2_control>
   </xacro:macro>
 </robot>

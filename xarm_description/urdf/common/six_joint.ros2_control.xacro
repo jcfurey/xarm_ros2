@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:macro name="ufactory_six_joint_interfaces" params="prefix limits initial_positions:=${[]}">
+    <xacro:macro name="ufactory_joint_interfaces" params="index">
+      <joint name="${prefix}joint${index + 1}">
+        <command_interface name="position">
+          <param name="min">${limits[index][0]}</param>
+          <param name="max">${limits[index][1]}</param>
+        </command_interface>
+        <command_interface name="velocity">
+          <param name="min">-3.14</param>
+          <param name="max">3.14</param>
+        </command_interface>
+        <state_interface name="position">
+          <xacro:if value="${len(initial_positions) != 0}">
+            <param name="initial_value">${initial_positions[index]}</param>
+          </xacro:if>
+        </state_interface>
+        <state_interface name="velocity"/>
+      </joint>
+    </xacro:macro>
+    <xacro:ufactory_joint_interfaces index="0"/>
+    <xacro:ufactory_joint_interfaces index="1"/>
+    <xacro:ufactory_joint_interfaces index="2"/>
+    <xacro:ufactory_joint_interfaces index="3"/>
+    <xacro:ufactory_joint_interfaces index="4"/>
+    <xacro:ufactory_joint_interfaces index="5"/>
+  </xacro:macro>
+</robot>
